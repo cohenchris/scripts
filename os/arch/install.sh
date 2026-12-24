@@ -411,10 +411,12 @@ function post_chroot_setup() {
   echo "Enabling systemd-resolved..."
   systemctl enable systemd-resolved
 
-  # Enable CUPS
+  # Configure printing
   echo
-  echo "Enabling cups..."
+  echo "Configuring printing..."
   systemctl enable cups
+  systemctl enable avahi-daemon
+  sed -i -E '/^hosts:/{/mdns_minimal/!s/\<resolve\>/mdns_minimal [NOTFOUND=return] &/}' /etc/nsswitch.conf
 
   # Configure repository mirrors
   echo
