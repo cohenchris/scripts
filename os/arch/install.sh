@@ -411,6 +411,11 @@ function post_chroot_setup() {
   echo "Enabling systemd-resolved..."
   systemctl enable systemd-resolved
 
+  # Enable CUPS
+  echo
+  echo "Enabling cups..."
+  systemctl enable cups
+
   # Configure repository mirrors
   echo
   echo "Enabling package repository mirrors..."
